@@ -1,0 +1,47 @@
+[package]
+name = "tiktok-live-connector-rust"
+version = "0.2.0"
+edition = "2024"
+autobins = false
+license-file = "LICENSE"
+description = "Rust TikTok LIVE event library inspired by TikTok-Live-Connector"
+readme = "README.md"
+# Intended public repository; update if you choose a different GitHub name.
+repository = "https://github.com/35ni/TikTokLiveConnectorRust"
+documentation = "https://docs.rs/tiktok-live-connector-rust"
+authors = ["35ni"]
+rust-version = "1.100"
+keywords = ["tiktok", "livestream", "websocket", "async", "connector"]
+categories = ["api-bindings", "asynchronous", "network-programming"]
+include = ["src/**", "proto/**", "build.rs", "Cargo.toml", "README.md", "LICENSE"]
+
+[lib]
+name = "tiktok_live_connector_rust"
+path = "src/lib.rs"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+flate2 = "1"
+futures-util = "0.3"
+percent-encoding = "2"
+prost = "0.14"
+prost-reflect = { version = "0.16", features = ["serde"] }
+rand = "0.9"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "gzip", "deflate"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time", "net"] }
+tokio-tungstenite = { version = "0.28", features = ["rustls-tls-webpki-roots"] }
+tokio-util = "0.7"
+url = "2"
+
+[build-dependencies]
+prost-build = "0.14"
+protoc-bin-vendored = "3"
+
+[dev-dependencies]
+wiremock = "0.6"
+
