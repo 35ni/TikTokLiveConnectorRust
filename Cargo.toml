@@ -6,7 +6,6 @@ autobins = false
 license-file = "LICENSE"
 description = "Rust TikTok LIVE event library inspired by TikTok-Live-Connector"
 readme = "README.md"
-# Intended public repository; update if you choose a different GitHub name.
 repository = "https://github.com/35ni/TikTokLiveConnectorRust"
 documentation = "https://docs.rs/tiktok-live-connector-rust"
 authors = ["35ni"]

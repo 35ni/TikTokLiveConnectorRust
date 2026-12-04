@@ -27,7 +27,7 @@ The API includes all 68 event names from the supplied upstream 2.5.0 rewrite, pi
 
 ### 1. Add the crate to your application
 
-Once version 0.2.0 has been published to crates.io:
+Install the crate from crates.io:
 
 ```sh
 cargo add tiktok-live-connector-rust
@@ -40,13 +40,13 @@ Or add it to `Cargo.toml`:
 tiktok-live-connector-rust = "0.2"
 ```
 
-**Publication status:** the crate is prepared for its first registry upload. Until it is published, use a local checkout:
+For local development, use a checkout:
 
 ```toml
 tiktok-live-connector-rust = { path = "../TikTokLiveConnectorRust" }
 ```
 
-After the GitHub repository is public, Cargo also supports a Git dependency:
+You can also use the GitHub repository as a Git dependency:
 
 ```toml
 tiktok-live-connector-rust = { git = "https://github.com/35ni/TikTokLiveConnectorRust" }
@@ -344,7 +344,7 @@ Tests are Rust-only and use local HTTP/WebSocket servers plus static JSON protoc
 
 The library package contains only `src/`, required `proto/` schemas, `build.rs`, Cargo metadata, this README, and license information. Tests remain in the repository and are excluded from the published package.
 
-To publish after reviewing the dry run, create the intended GitHub repository, authenticate your own crates.io account with `cargo login`, then run `cargo publish --locked` from a clean checkout. Actual publication has not been performed here.
+Maintainers can publish after reviewing the dry run by authenticating with `cargo login` and running `cargo publish --locked` from a clean checkout.
 
 ## Credits and License
 
