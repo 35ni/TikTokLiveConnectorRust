@@ -168,95 +168,95 @@ Socket-task options are snapshotted when connecting. HTTP headers and query para
 
 Receive events through `EventReceiver` or the async client's receiver. `event.name()` returns the familiar string name. In Rust, match the enum variant; there is no Node-style `ControlEvent` emitter API.
 
-The links below are the **upstream reference** for message semantics and examples. Its JavaScript subscription syntax and callback arguments differ from this Rust API; use the Rust variants and payload descriptions listed here. A listed event is implemented, but not every event has been observed in the live smoke tests.
+The Rust event variants and their string names are listed below. Event definitions and message mappings are available in [src/events.rs](src/events.rs), and payload schemas are included in [proto/](proto/). Generate a local API reference with `cargo doc --no-deps --open`. A listed event is implemented, but not every event has been observed in the live smoke tests.
 
 ### Control Events
 
-See the [upstream control event reference](https://ttlc.docs.isaackogan.com/events/control/). All eight variants below exist in this crate.
+All eight control event variants below exist in this crate. Their payloads are described alongside each variant.
 
-- [`Event::Connected`](https://ttlc.docs.isaackogan.com/events/control/#connected) or `"connected"` — `ConnectionState` snapshot.
-- [`Event::Disconnected`](https://ttlc.docs.isaackogan.com/events/control/#disconnected) or `"disconnected"` — `code` and `reason`.
-- [`Event::RawData`](https://ttlc.docs.isaackogan.com/events/control/#raw-data) or `"rawData"` — `method` and `binary`; enable `event_options.raw_data`.
-- [`Event::DecodedData`](https://ttlc.docs.isaackogan.com/events/control/#decoded-data) or `"decodedData"` — `method`, JSON `data`, and `binary`; enable `event_options.decoded_data`.
-- [`Event::WebsocketConnected`](https://ttlc.docs.isaackogan.com/events/control/#websocket-connected) or `"websocketConnected"` — Socket-open notification; no client handle is attached.
-- [`Event::Error`](https://ttlc.docs.isaackogan.com/events/control/#error) or `"error"` — `info` and shared `error`.
-- [`Event::WebsocketData`](https://ttlc.docs.isaackogan.com/events/control/#websocket-bytes) or `"websocketData"` — Socket bytes; enable `event_options.websocket_data`.
-- [`Event::EnterRoom`](https://ttlc.docs.isaackogan.com/events/control/#enter-room) or `"enterRoom"` — JSON push-frame metadata for a room-entry response.
+- `Event::Connected` or `"connected"` — `ConnectionState` snapshot.
+- `Event::Disconnected` or `"disconnected"` — `code` and `reason`.
+- `Event::RawData` or `"rawData"` — `method` and `binary`; enable `event_options.raw_data`.
+- `Event::DecodedData` or `"decodedData"` — `method`, JSON `data`, and `binary`; enable `event_options.decoded_data`.
+- `Event::WebsocketConnected` or `"websocketConnected"` — Socket-open notification; no client handle is attached.
+- `Event::Error` or `"error"` — `info` and shared `error`.
+- `Event::WebsocketData` or `"websocketData"` — Socket bytes; enable `event_options.websocket_data`.
+- `Event::EnterRoom` or `"enterRoom"` — JSON push-frame metadata for a room-entry response.
 
 Raw, decoded, and socket-data diagnostics are opt-in. Named events and lifecycle/error notifications remain enabled by default.
 
 ### Message Events
 
-See the [upstream message event reference](https://ttlc.docs.isaackogan.com/events/). All **68 message event variants** below are implemented. They arrive as `Event::Webcast { event, data }`; JSON payloads retain 64-bit IDs as strings and protocol enums as numbers.
+All **68 message event variants** below are implemented. They arrive as `Event::Webcast { event, data }`; JSON payloads retain 64-bit IDs as strings and protocol enums as numbers.
 
-- [`WebcastEvent::Chat`](https://ttlc.docs.isaackogan.com/events/chat-and-audience/#chat) or `"chat"`
-- [`WebcastEvent::Member`](https://ttlc.docs.isaackogan.com/events/chat-and-audience/#member) or `"member"`
-- [`WebcastEvent::Gift`](https://ttlc.docs.isaackogan.com/events/gifts-and-goals/#gift) or `"gift"`
-- [`WebcastEvent::RoomUser`](https://ttlc.docs.isaackogan.com/events/chat-and-audience/#room-user) or `"roomUser"`
-- [`WebcastEvent::Social`](https://ttlc.docs.isaackogan.com/events/chat-and-audience/#social) or `"social"`
-- [`WebcastEvent::Like`](https://ttlc.docs.isaackogan.com/events/chat-and-audience/#like) or `"like"`
-- [`WebcastEvent::QuestionNew`](https://ttlc.docs.isaackogan.com/events/chat-and-audience/#question-new) or `"questionNew"`
-- [`WebcastEvent::LinkMicBattle`](https://ttlc.docs.isaackogan.com/events/battles-and-cohosting/#link-mic-battle) or `"linkMicBattle"`
-- [`WebcastEvent::LinkMicArmies`](https://ttlc.docs.isaackogan.com/events/battles-and-cohosting/#link-mic-armies) or `"linkMicArmies"`
-- [`WebcastEvent::LiveIntro`](https://ttlc.docs.isaackogan.com/events/room-and-display/#live-intro) or `"liveIntro"`
-- [`WebcastEvent::Emote`](https://ttlc.docs.isaackogan.com/events/chat-and-audience/#emote) or `"emote"`
-- [`WebcastEvent::Envelope`](https://ttlc.docs.isaackogan.com/events/gifts-and-goals/#envelope) or `"envelope"`
-- [`WebcastEvent::Follow`](https://ttlc.docs.isaackogan.com/events/chat-and-audience/#follow) or `"follow"`
-- [`WebcastEvent::Share`](https://ttlc.docs.isaackogan.com/events/chat-and-audience/#share) or `"share"`
-- [`WebcastEvent::StreamEnd`](https://ttlc.docs.isaackogan.com/events/stream-control/#stream-end) or `"streamEnd"`
-- [`WebcastEvent::ControlMessage`](https://ttlc.docs.isaackogan.com/events/stream-control/#control-message) or `"controlMessage"`
-- [`WebcastEvent::Barrage`](https://ttlc.docs.isaackogan.com/events/room-and-display/#barrage) or `"barrage"`
-- [`WebcastEvent::System`](https://ttlc.docs.isaackogan.com/events/room-and-display/#system) or `"system"`
-- [`WebcastEvent::HourlyRank`](https://ttlc.docs.isaackogan.com/events/rankings/#hourly-rank) or `"hourlyRank"`
-- [`WebcastEvent::GoalUpdate`](https://ttlc.docs.isaackogan.com/events/gifts-and-goals/#goal-update) or `"goalUpdate"`
-- [`WebcastEvent::RoomMessage`](https://ttlc.docs.isaackogan.com/events/room-and-display/#room-message) or `"roomMessage"`
-- [`WebcastEvent::CaptionMessage`](https://ttlc.docs.isaackogan.com/events/room-and-display/#caption-message) or `"captionMessage"`
-- [`WebcastEvent::ImDelete`](https://ttlc.docs.isaackogan.com/events/moderation-and-access/#im-delete) or `"imDelete"`
-- [`WebcastEvent::InRoomBanner`](https://ttlc.docs.isaackogan.com/events/room-and-display/#in-room-banner) or `"inRoomBanner"`
-- [`WebcastEvent::RankUpdate`](https://ttlc.docs.isaackogan.com/events/rankings/#rank-update) or `"rankUpdate"`
-- [`WebcastEvent::PollMessage`](https://ttlc.docs.isaackogan.com/events/room-and-display/#poll-message) or `"pollMessage"`
-- [`WebcastEvent::RankText`](https://ttlc.docs.isaackogan.com/events/rankings/#rank-text) or `"rankText"`
-- [`WebcastEvent::LinkMicBattleItemCard`](https://ttlc.docs.isaackogan.com/events/battles-and-cohosting/#link-mic-battle-item-card) or `"linkMicBattleItemCard"`
-- [`WebcastEvent::LinkMicBattlePunishFinish`](https://ttlc.docs.isaackogan.com/events/battles-and-cohosting/#link-mic-battle-punish-finish) or `"linkMicBattlePunishFinish"`
-- [`WebcastEvent::LinkMicBattleTask`](https://ttlc.docs.isaackogan.com/events/battles-and-cohosting/#link-mic-battle-task) or `"linkMicBattleTask"`
-- [`WebcastEvent::LinkMicFanTicketMethod`](https://ttlc.docs.isaackogan.com/events/battles-and-cohosting/#link-mic-fan-ticket-method) or `"linkMicFanTicketMethod"`
-- [`WebcastEvent::LinkMicMethod`](https://ttlc.docs.isaackogan.com/events/battles-and-cohosting/#link-mic-method) or `"linkMicMethod"`
-- [`WebcastEvent::UnauthorizedMember`](https://ttlc.docs.isaackogan.com/events/moderation-and-access/#unauthorized-member) or `"unauthorizedMember"`
-- [`WebcastEvent::OecLiveShopping`](https://ttlc.docs.isaackogan.com/events/games-and-commerce/#oec-live-shopping) or `"oecLiveShopping"`
-- [`WebcastEvent::MsgDetect`](https://ttlc.docs.isaackogan.com/events/moderation-and-access/#msg-detect) or `"msgDetect"`
-- [`WebcastEvent::LinkMessage`](https://ttlc.docs.isaackogan.com/events/battles-and-cohosting/#link-message) or `"linkMessage"`
-- [`WebcastEvent::RoomVerify`](https://ttlc.docs.isaackogan.com/events/moderation-and-access/#room-verify) or `"roomVerify"`
-- [`WebcastEvent::LinkLayer`](https://ttlc.docs.isaackogan.com/events/battles-and-cohosting/#link-layer) or `"linkLayer"`
-- [`WebcastEvent::RoomPin`](https://ttlc.docs.isaackogan.com/events/room-and-display/#room-pin) or `"roomPin"`
-- [`WebcastEvent::SuperFan`](https://ttlc.docs.isaackogan.com/events/subscriptions-and-fans/#super-fan) or `"superFan"`
-- [`WebcastEvent::SuperFanJoin`](https://ttlc.docs.isaackogan.com/events/subscriptions-and-fans/#super-fan-join) or `"superFanJoin"`
-- [`WebcastEvent::SuperFanBox`](https://ttlc.docs.isaackogan.com/events/subscriptions-and-fans/#super-fan-box) or `"superFanBox"`
-- [`WebcastEvent::AccessControl`](https://ttlc.docs.isaackogan.com/events/moderation-and-access/#access-control) or `"accessControl"`
-- [`WebcastEvent::AccessRecall`](https://ttlc.docs.isaackogan.com/events/moderation-and-access/#access-recall) or `"accessRecall"`
-- [`WebcastEvent::BoostCard`](https://ttlc.docs.isaackogan.com/events/gifts-and-goals/#boost-card) or `"boostCard"`
-- [`WebcastEvent::BottomMessage`](https://ttlc.docs.isaackogan.com/events/room-and-display/#bottom-message) or `"bottomMessage"`
-- [`WebcastEvent::Capsule`](https://ttlc.docs.isaackogan.com/events/room-and-display/#capsule) or `"capsule"`
-- [`WebcastEvent::GameRankNotify`](https://ttlc.docs.isaackogan.com/events/rankings/#game-rank-notify) or `"gameRankNotify"`
-- [`WebcastEvent::GiftBroadcast`](https://ttlc.docs.isaackogan.com/events/gifts-and-goals/#gift-broadcast) or `"giftBroadcast"`
-- [`WebcastEvent::GiftDynamicRestriction`](https://ttlc.docs.isaackogan.com/events/gifts-and-goals/#gift-dynamic-restriction) or `"giftDynamicRestriction"`
-- [`WebcastEvent::GiftPanelUpdate`](https://ttlc.docs.isaackogan.com/events/gifts-and-goals/#gift-panel-update) or `"giftPanelUpdate"`
-- [`WebcastEvent::GiftPrompt`](https://ttlc.docs.isaackogan.com/events/gifts-and-goals/#gift-prompt) or `"giftPrompt"`
-- [`WebcastEvent::Guide`](https://ttlc.docs.isaackogan.com/events/room-and-display/#guide) or `"guide"`
-- [`WebcastEvent::LinkMicLayoutState`](https://ttlc.docs.isaackogan.com/events/battles-and-cohosting/#link-mic-layout-state) or `"linkMicLayoutState"`
-- [`WebcastEvent::LinkState`](https://ttlc.docs.isaackogan.com/events/battles-and-cohosting/#link-state) or `"linkState"`
-- [`WebcastEvent::LiveGameIntro`](https://ttlc.docs.isaackogan.com/events/games-and-commerce/#live-game-intro) or `"liveGameIntro"`
-- [`WebcastEvent::MarqueeAnnouncement`](https://ttlc.docs.isaackogan.com/events/room-and-display/#marquee-announcement) or `"marqueeAnnouncement"`
-- [`WebcastEvent::Notice`](https://ttlc.docs.isaackogan.com/events/room-and-display/#notice) or `"notice"`
-- [`WebcastEvent::PartnershipDropsUpdate`](https://ttlc.docs.isaackogan.com/events/games-and-commerce/#partnership-drops-update) or `"partnershipDropsUpdate"`
-- [`WebcastEvent::PartnershipGameOffline`](https://ttlc.docs.isaackogan.com/events/games-and-commerce/#partnership-game-offline) or `"partnershipGameOffline"`
-- [`WebcastEvent::PartnershipPunish`](https://ttlc.docs.isaackogan.com/events/games-and-commerce/#partnership-punish) or `"partnershipPunish"`
-- [`WebcastEvent::Perception`](https://ttlc.docs.isaackogan.com/events/moderation-and-access/#perception) or `"perception"`
-- [`WebcastEvent::RoomNotify`](https://ttlc.docs.isaackogan.com/events/room-and-display/#room-notify) or `"roomNotify"`
-- [`WebcastEvent::Speaker`](https://ttlc.docs.isaackogan.com/events/battles-and-cohosting/#speaker) or `"speaker"`
-- [`WebcastEvent::SubNotify`](https://ttlc.docs.isaackogan.com/events/subscriptions-and-fans/#sub-notify) or `"subNotify"`
-- [`WebcastEvent::SubPinEvent`](https://ttlc.docs.isaackogan.com/events/subscriptions-and-fans/#sub-pin-event) or `"subPinEvent"`
-- [`WebcastEvent::Toast`](https://ttlc.docs.isaackogan.com/events/room-and-display/#toast) or `"toast"`
-- [`WebcastEvent::ViewerPicksUpdate`](https://ttlc.docs.isaackogan.com/events/room-and-display/#viewer-picks-update) or `"viewerPicksUpdate"`
+- `WebcastEvent::Chat` or `"chat"`
+- `WebcastEvent::Member` or `"member"`
+- `WebcastEvent::Gift` or `"gift"`
+- `WebcastEvent::RoomUser` or `"roomUser"`
+- `WebcastEvent::Social` or `"social"`
+- `WebcastEvent::Like` or `"like"`
+- `WebcastEvent::QuestionNew` or `"questionNew"`
+- `WebcastEvent::LinkMicBattle` or `"linkMicBattle"`
+- `WebcastEvent::LinkMicArmies` or `"linkMicArmies"`
+- `WebcastEvent::LiveIntro` or `"liveIntro"`
+- `WebcastEvent::Emote` or `"emote"`
+- `WebcastEvent::Envelope` or `"envelope"`
+- `WebcastEvent::Follow` or `"follow"`
+- `WebcastEvent::Share` or `"share"`
+- `WebcastEvent::StreamEnd` or `"streamEnd"`
+- `WebcastEvent::ControlMessage` or `"controlMessage"`
+- `WebcastEvent::Barrage` or `"barrage"`
+- `WebcastEvent::System` or `"system"`
+- `WebcastEvent::HourlyRank` or `"hourlyRank"`
+- `WebcastEvent::GoalUpdate` or `"goalUpdate"`
+- `WebcastEvent::RoomMessage` or `"roomMessage"`
+- `WebcastEvent::CaptionMessage` or `"captionMessage"`
+- `WebcastEvent::ImDelete` or `"imDelete"`
+- `WebcastEvent::InRoomBanner` or `"inRoomBanner"`
+- `WebcastEvent::RankUpdate` or `"rankUpdate"`
+- `WebcastEvent::PollMessage` or `"pollMessage"`
+- `WebcastEvent::RankText` or `"rankText"`
+- `WebcastEvent::LinkMicBattleItemCard` or `"linkMicBattleItemCard"`
+- `WebcastEvent::LinkMicBattlePunishFinish` or `"linkMicBattlePunishFinish"`
+- `WebcastEvent::LinkMicBattleTask` or `"linkMicBattleTask"`
+- `WebcastEvent::LinkMicFanTicketMethod` or `"linkMicFanTicketMethod"`
+- `WebcastEvent::LinkMicMethod` or `"linkMicMethod"`
+- `WebcastEvent::UnauthorizedMember` or `"unauthorizedMember"`
+- `WebcastEvent::OecLiveShopping` or `"oecLiveShopping"`
+- `WebcastEvent::MsgDetect` or `"msgDetect"`
+- `WebcastEvent::LinkMessage` or `"linkMessage"`
+- `WebcastEvent::RoomVerify` or `"roomVerify"`
+- `WebcastEvent::LinkLayer` or `"linkLayer"`
+- `WebcastEvent::RoomPin` or `"roomPin"`
+- `WebcastEvent::SuperFan` or `"superFan"`
+- `WebcastEvent::SuperFanJoin` or `"superFanJoin"`
+- `WebcastEvent::SuperFanBox` or `"superFanBox"`
+- `WebcastEvent::AccessControl` or `"accessControl"`
+- `WebcastEvent::AccessRecall` or `"accessRecall"`
+- `WebcastEvent::BoostCard` or `"boostCard"`
+- `WebcastEvent::BottomMessage` or `"bottomMessage"`
+- `WebcastEvent::Capsule` or `"capsule"`
+- `WebcastEvent::GameRankNotify` or `"gameRankNotify"`
+- `WebcastEvent::GiftBroadcast` or `"giftBroadcast"`
+- `WebcastEvent::GiftDynamicRestriction` or `"giftDynamicRestriction"`
+- `WebcastEvent::GiftPanelUpdate` or `"giftPanelUpdate"`
+- `WebcastEvent::GiftPrompt` or `"giftPrompt"`
+- `WebcastEvent::Guide` or `"guide"`
+- `WebcastEvent::LinkMicLayoutState` or `"linkMicLayoutState"`
+- `WebcastEvent::LinkState` or `"linkState"`
+- `WebcastEvent::LiveGameIntro` or `"liveGameIntro"`
+- `WebcastEvent::MarqueeAnnouncement` or `"marqueeAnnouncement"`
+- `WebcastEvent::Notice` or `"notice"`
+- `WebcastEvent::PartnershipDropsUpdate` or `"partnershipDropsUpdate"`
+- `WebcastEvent::PartnershipGameOffline` or `"partnershipGameOffline"`
+- `WebcastEvent::PartnershipPunish` or `"partnershipPunish"`
+- `WebcastEvent::Perception` or `"perception"`
+- `WebcastEvent::RoomNotify` or `"roomNotify"`
+- `WebcastEvent::Speaker` or `"speaker"`
+- `WebcastEvent::SubNotify` or `"subNotify"`
+- `WebcastEvent::SubPinEvent` or `"subPinEvent"`
+- `WebcastEvent::Toast` or `"toast"`
+- `WebcastEvent::ViewerPicksUpdate` or `"viewerPicksUpdate"`
 
 Gift `repeatCount` can be cumulative within a streak. Inspect `repeatEnd` and metadata before calculating totals. Replay suppression preserves changed streak payloads and separate IDs; it does not provide durable exactly-once delivery.
 
